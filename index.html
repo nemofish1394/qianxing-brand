@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乾行 · 品牌方向汇报</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#F5F3EE;font-family:'Noto Serif SC',serif;color:#2C2C2C;-webkit-font-smoothing:antialiased;}
+
+  /* ── Page sections ── */
+  .page{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:80px 60px;position:relative;}
+  .page-navy{background:#1B365D;color:#fff;}
+  .page-ink{background:#1A1A1A;color:#E8E2D6;}
+  .page-cream{background:#F0ECE4;}
+  .page-white{background:#FAFAF8;}
+
+  .page-num{
+    position:absolute;top:40px;right:60px;
+    font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:4px;
+    color:rgba(27,54,93,0.2);
+  }
+  .page-navy .page-num,.page-ink .page-num{color:rgba(255,255,255,0.12);}
+
+  /* ── Typography ── */
+  .t-huge{font-size:48px;font-weight:200;letter-spacing:16px;line-height:1.4;}
+  .t-big{font-size:28px;font-weight:300;letter-spacing:8px;line-height:1.6;}
+  .t-med{font-size:18px;font-weight:400;letter-spacing:4px;line-height:1.8;}
+  .t-body{font-size:14px;font-weight:300;letter-spacing:1.5px;line-height:2.4;max-width:680px;}
+  .t-small{font-size:12px;font-weight:300;letter-spacing:2px;line-height:2.2;}
+  .t-label{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;}
+  .t-en{font-family:'Cormorant Garamond',serif;}
+  .t-gold{color:#C9A96E;}
+  .t-muted{opacity:0.4;}
+  .t-center{text-align:center;}
+  .t-left{text-align:left;}
+
+  .spacer-s{height:20px;}
+  .spacer-m{height:40px;}
+  .spacer-l{height:60px;}
+  .spacer-xl{height:100px;}
+
+  .gold-line{width:40px;height:1px;background:#C9A96E;margin:30px auto;}
+  .gold-line-left{width:40px;height:1px;background:#C9A96E;margin:30px 0;}
+  .navy .gold-line{background:#C9A96E;}
+
+  .content-block{max-width:800px;width:100%;}
+  .wide-block{max-width:1100px;width:100%;}
+
+  /* ── Grid ── */
+  .flex{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;align-items:center;}
+  .flex-between{display:flex;justify-content:space-between;align-items:flex-start;gap:60px;}
+  .grid{display:grid;gap:25px;}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  .g5{grid-template-columns:repeat(5,1fr);}
+
+  /* ── Cards ── */
+  .card{background:#fff;border-radius:4px;padding:45px 25px 22px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 16px rgba(0,0,0,0.04);}
+  .card-navy{background:#1B365D;}
+  .card-ink{background:#1A1A1A;}
+  .card-cream{background:#F0ECE4;}
+  .card-green{background:#2A4A3A;}
+  .lb{font-size:9px;color:#bbb;letter-spacing:2px;margin-top:auto;padding-top:14px;font-weight:300;}
+  .card-navy .lb,.card-ink .lb,.card-green .lb{color:rgba(255,255,255,0.2);}
+
+  /* ── Tonality spectrum ── */
+  .spectrum{display:flex;width:100%;max-width:700px;height:6px;border-radius:3px;overflow:hidden;margin:20px auto;}
+  .spectrum div{flex:1;}
+
+  /* ── Keywords ── */
+  .keyword-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .keyword{
+    border:1px solid rgba(27,54,93,0.15);border-radius:2px;
+    padding:8px 20px;font-size:12px;letter-spacing:3px;font-weight:300;
+    color:#1B365D;
+  }
+  .page-navy .keyword{border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);}
+
+  /* ── Color swatch ── */
+  .swatch{width:80px;height:80px;border-radius:4px;margin-bottom:10px;}
+  .swatch-info{font-size:10px;color:#888;letter-spacing:1px;line-height:1.7;text-align:center;}
+
+  /* ── Quote ── */
+  .quote{
+    border-left:2px solid #C9A96E;padding-left:30px;
+    font-size:16px;font-weight:300;letter-spacing:2px;line-height:2.2;
+    font-style:italic;max-width:600px;
+  }
+  .page-navy .quote{color:rgba(255,255,255,0.75);}
+
+  /* ── Divider between pages ── */
+  .page-divider{height:1px;background:linear-gradient(to right,transparent,#D4CFC6,transparent);max-width:200px;width:100%;margin:0 auto;}
+
+  @media(max-width:768px){
+    .page{padding:50px 30px;}
+    .t-huge{font-size:28px;letter-spacing:8px;}
+    .t-big{font-size:20px;letter-spacing:4px;}
+    .g3,.g4,.g5{grid-template-columns:repeat(2,1fr);}
+    .flex-between{flex-direction:column;gap:30px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 01: COVER -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-navy">
+  <div class="spacer-xl"></div>
+  <div class="t-label t-gold" style="margin-bottom:40px;">BRAND DIRECTION PROPOSAL</div>
+  <div class="t-huge t-center" style="color:#fff;">乾 行</div>
+  <div class="spacer-m"></div>
+  <div class="t-en t-center" style="font-size:16px;letter-spacing:10px;color:rgba(255,255,255,0.3);">QIANXING</div>
+  <div class="gold-line"></div>
+  <div class="t-body t-center" style="color:rgba(255,255,255,0.45);max-width:400px;">
+    品牌视觉方向汇报<br>
+    让每个家庭都能拥有家办式的服务
+  </div>
+  <div class="spacer-xl"></div>
+  <div class="t-small" style="color:rgba(255,255,255,0.15);letter-spacing:4px;">2026.03</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 02: 我的理解 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-white">
+  <div class="page-num">02</div>
+  <div class="content-block">
+    <div class="t-label t-gold">MY UNDERSTANDING</div>
+    <div class="spacer-s"></div>
+    <div class="t-big">我 对 乾 行 的 理 解</div>
+    <div class="gold-line-left"></div>
+    <div class="t-body t-left">
+      乾行不是一家保险公司。<br><br>
+      乾行是一个<strong>家族守护者</strong>的角色——<br>
+      过去，只有超级富豪才请得起家族办公室来打理一切；<br>
+      乾行要做的，是把这种「有人替你操心」的安心感，带给每一个普通家庭。<br><br>
+      这意味着乾行的品牌不应该像保险公司（冷、硬、制度化），<br>
+      也不应该像银行（疏离、高高在上），<br>
+      而应该像<strong>一个你信任的人</strong>——<br>
+      专业但不冰冷，可靠但不压迫，温暖但不轻浮。<br><br>
+      「乾」是天——宏大的力量，永不停歇的运转。<br>
+      「行」是路——脚踏实地的践行，与你并肩的陪伴。<br><br>
+      <strong>天在上守护，路在脚下延伸。这就是乾行。</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 03: 品牌不是什么 / 品牌是什么 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-cream">
+  <div class="page-num">03</div>
+  <div class="wide-block">
+    <div class="t-label t-gold t-center">BRAND POSITIONING</div>
+    <div class="spacer-s"></div>
+    <div class="t-big t-center">乾 行 是 什 么 · 不 是 什 么</div>
+    <div class="gold-line"></div>
+    <div class="spacer-l"></div>
+    <div class="flex-between">
+      <div style="flex:1;">
+        <div class="t-med" style="color:#C9A96E;margin-bottom:25px;">乾行不是</div>
+        <div class="t-body t-left">
+          ✕ 不是保险推销员的团队品牌<br>
+          ✕ 不是金融科技公司<br>
+          ✕ 不是高冷的私人银行<br>
+          ✕ 不是大众消费品牌<br>
+          ✕ 不是创业公司
+        </div>
+      </div>
+      <div style="width:1px;background:#D4CFC6;align-self:stretch;"></div>
+      <div style="flex:1;">
+        <div class="t-med" style="color:#1B365D;margin-bottom:25px;">乾行是</div>
+        <div class="t-body t-left">
+          ○ 一个家族守护者的品牌<br>
+          ○ 更像精品酒店、私人会所<br>
+          ○ 更像高端律所、家族办公室<br>
+          ○ 有东方文化底蕴的专业机构<br>
+          ○ 一种「有人在」的安心感
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 04: 品牌调性光谱 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-navy">
+  <div class="page-num">04</div>
+  <div class="content-block">
+    <div class="t-label" style="color:#C9A96E;">BRAND TONALITY</div>
+    <div class="spacer-s"></div>
+    <div class="t-big" style="color:#fff;">品 牌 调 性</div>
+    <div class="gold-line"></div>
+    <div class="spacer-l"></div>
+
+    <div class="t-small" style="color:rgba(255,255,255,0.5);margin-bottom:10px;">传统 ←————→ 现代</div>
+    <div class="spectrum">
+      <div style="background:#1B365D;"></div><div style="background:#1B365D;"></div>
+      <div style="background:#1B365D;"></div><div style="background:#C9A96E;"></div>
+      <div style="background:rgba(255,255,255,0.15);"></div>
+    </div>
+    <div class="t-small" style="color:rgba(255,255,255,0.3);text-align:right;">70% 偏向传统，但有现代表达</div>
+
+    <div class="spacer-m"></div>
+    <div class="t-small" style="color:rgba(255,255,255,0.5);margin-bottom:10px;">严肃 ←————→ 亲和</div>
+    <div class="spectrum">
+      <div style="background:#1B365D;"></div><div style="background:#1B365D;"></div>
+      <div style="background:#C9A96E;"></div><div style="background:rgba(255,255,255,0.15);"></div>
+      <div style="background:rgba(255,255,255,0.15);"></div>
+    </div>
+    <div class="t-small" style="color:rgba(255,255,255,0.3);text-align:right;">偏严肃，但不冰冷</div>
+
+    <div class="spacer-m"></div>
+    <div class="t-small" style="color:rgba(255,255,255,0.5);margin-bottom:10px;">低调 ←————→ 张扬</div>
+    <div class="spectrum">
+      <div style="background:#C9A96E;"></div><div style="background:#1B365D;"></div>
+      <div style="background:rgba(255,255,255,0.15);"></div><div style="background:rgba(255,255,255,0.15);"></div>
+      <div style="background:rgba(255,255,255,0.15);"></div>
+    </div>
+    <div class="t-small" style="color:rgba(255,255,255,0.3);text-align:right;">极度克制，让品质说话</div>
+
+    <div class="spacer-l"></div>
+    <div class="keyword-grid">
+      <span class="keyword">稳 重</span>
+      <span class="keyword">温 暖</span>
+      <span class="keyword">东 方</span>
+      <span class="keyword">克 制</span>
+      <span class="keyword">守 护</span>
+      <span class="keyword">专 业</span>
+      <span class="keyword">同 行</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 05: 我的设计哲学 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-white">
+  <div class="page-num">05</div>
+  <div class="content-block">
+    <div class="t-label t-gold">DESIGN PHILOSOPHY</div>
+    <div class="spacer-s"></div>
+    <div class="t-big">设 计 原 则</div>
+    <div class="gold-line-left"></div>
+    <div class="spacer-m"></div>
+
+    <div class="t-med" style="margin-bottom:20px;">一、一个 Logo 只讲一个故事</div>
+    <div class="t-body t-left" style="margin-bottom:40px;">
+      好的 logo 不是把所有含义塞进一个图形里。<br>
+      它只需要一个核心意象，剩下的交给人去感受。<br>
+      乾行的核心意象是什么？——<strong>山。</strong><br>
+      山是靠山，是安全感，是你背后有人。
+    </div>
+
+    <div class="t-med" style="margin-bottom:20px;">二、形要有重量</div>
+    <div class="t-body t-left" style="margin-bottom:40px;">
+      一条细线不是山，一个块面才是。<br>
+      乾行的 logo 需要体量感——不是装饰性的线条游戏，<br>
+      而是放在名片上有分量、放在门牌上有气势的东西。
+    </div>
+
+    <div class="t-med" style="margin-bottom:20px;">三、不像保险公司是最大的差异化</div>
+    <div class="t-body t-left" style="margin-bottom:40px;">
+      保险行业的视觉同质化非常严重——蓝色、盾牌、握手、雨伞。<br>
+      乾行应该跳出这个语境。当别人看到这个 logo 时，<br>
+      第一反应应该是「这是一个什么高端的地方」，而不是「哦，又一家保险」。
+    </div>
+
+    <div class="t-med" style="margin-bottom:20px;">四、金色是温度，不是装饰</div>
+    <div class="t-body t-left">
+      金色在这个品牌里不是为了「显得贵」。<br>
+      它代表的是温暖——远处的山是冷静的蓝，近处的陪伴是温暖的金。<br>
+      用多少、用在哪，直接决定品牌是「暴发户」还是「老钱」。<br>
+      <strong>我的判断：金色只出现在副线和点缀位置，永远不做主角。</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 06: Logo 主方案 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-cream" style="min-height:auto;padding:80px 60px 40px;">
+  <div class="page-num">06</div>
+  <div class="wide-block">
+    <div class="t-label t-gold t-center">PRIMARY LOGO DIRECTION</div>
+    <div class="spacer-s"></div>
+    <div class="t-big t-center">主 方 案 ·「双 脊」</div>
+    <div class="gold-line"></div>
+    <div class="t-body t-center" style="margin:0 auto;">
+      两条山脊线——一远一近，一蓝一金。<br>
+      远山是你的靠山，近山是陪伴你的温暖。
+    </div>
+  </div>
+</div>
+
+<div class="page page-white" style="min-height:auto;padding:50px 60px 80px;">
+  <div class="wide-block">
+    <div class="grid g5">
+      <!-- 白底 -->
+      <div class="card" style="padding:38px 16px 20px;">
+        <svg width="115" height="150" viewBox="0 0 180 205">
+          <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#1B365D" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <text x="92" y="148" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="26" font-weight="600" fill="#1B365D" letter-spacing="8">乾行</text>
+          <text x="92" y="172" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="10" letter-spacing="5" fill="#8B7355">QIANXING</text>
+        </svg>
+        <div class="lb">白底</div>
+      </div>
+      <!-- 暖白 -->
+      <div class="card card-cream" style="padding:38px 16px 20px;">
+        <svg width="115" height="150" viewBox="0 0 180 205">
+          <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#1B365D" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <text x="92" y="148" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="26" font-weight="600" fill="#1B365D" letter-spacing="8">乾行</text>
+          <text x="92" y="172" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="10" letter-spacing="5" fill="#8B7355">QIANXING</text>
+        </svg>
+        <div class="lb">暖白</div>
+      </div>
+      <!-- 藏蓝 -->
+      <div class="card card-navy" style="padding:38px 16px 20px;">
+        <svg width="115" height="150" viewBox="0 0 180 205">
+          <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+          <text x="92" y="148" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="26" font-weight="400" fill="#fff" letter-spacing="8">乾行</text>
+          <text x="92" y="172" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="10" letter-spacing="5" fill="#C9A96E" opacity="0.6">QIANXING</text>
+        </svg>
+        <div class="lb">藏蓝</div>
+      </div>
+      <!-- 水墨黑 -->
+      <div class="card card-ink" style="padding:38px 16px 20px;">
+        <svg width="115" height="150" viewBox="0 0 180 205">
+          <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#E8E2D6" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+          <text x="92" y="148" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="26" font-weight="400" fill="#E8E2D6" letter-spacing="8">乾行</text>
+          <text x="92" y="172" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="10" letter-spacing="5" fill="#C9A96E" opacity="0.5">QIANXING</text>
+        </svg>
+        <div class="lb">水墨黑</div>
+      </div>
+      <!-- 墨绿 -->
+      <div class="card card-green" style="padding:38px 16px 20px;">
+        <svg width="115" height="150" viewBox="0 0 180 205">
+          <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#F0ECE4" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+          <text x="92" y="148" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="26" font-weight="400" fill="#F0ECE4" letter-spacing="8">乾行</text>
+          <text x="92" y="172" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="10" letter-spacing="5" fill="#C9A96E" opacity="0.6">QIANXING</text>
+        </svg>
+        <div class="lb">墨绿</div>
+      </div>
+    </div>
+
+    <!-- 横排 + 头像 -->
+    <div class="spacer-m"></div>
+    <div class="grid g3">
+      <!-- 横排白底 -->
+      <div class="card" style="padding:48px 18px 20px;">
+        <svg width="210" height="58" viewBox="0 0 260 70">
+          <path d="M 5 52 C 14 48, 28 16, 44 13 C 54 11, 66 30, 78 48" fill="none" stroke="#1B365D" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 14 56 C 24 52, 32 28, 44 26 C 56 24, 66 40, 74 52" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+          <line x1="92" y1="8" x2="92" y2="58" stroke="#C9A96E" stroke-width="0.6" opacity="0.4"/>
+          <text x="108" y="34" font-family="'Noto Serif SC',serif" font-size="22" font-weight="600" fill="#1B365D" letter-spacing="6">乾行</text>
+          <text x="108" y="54" font-family="'Cormorant Garamond',serif" font-size="9" letter-spacing="4" fill="#8B7355">QIANXING</text>
+        </svg>
+        <div class="lb">横排 · 白底</div>
+      </div>
+      <!-- 横排藏蓝 -->
+      <div class="card card-navy" style="padding:48px 18px 20px;">
+        <svg width="210" height="58" viewBox="0 0 260 70">
+          <path d="M 5 52 C 14 48, 28 16, 44 13 C 54 11, 66 30, 78 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 14 56 C 24 52, 32 28, 44 26 C 56 24, 66 40, 74 52" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <line x1="92" y1="8" x2="92" y2="58" stroke="#C9A96E" stroke-width="0.6" opacity="0.35"/>
+          <text x="108" y="34" font-family="'Noto Serif SC',serif" font-size="22" font-weight="400" fill="#fff" letter-spacing="6">乾行</text>
+          <text x="108" y="54" font-family="'Cormorant Garamond',serif" font-size="9" letter-spacing="4" fill="#C9A96E" opacity="0.55">QIANXING</text>
+        </svg>
+        <div class="lb">横排 · 藏蓝底</div>
+      </div>
+      <!-- 头像 -->
+      <div class="card" style="padding:25px 18px 20px;">
+        <div class="flex" style="gap:15px;">
+          <div style="width:80px;height:80px;border-radius:50%;background:#1B365D;display:flex;align-items:center;justify-content:center;">
+            <svg width="52" height="34" viewBox="8 32 168 84">
+              <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+            </svg>
+          </div>
+          <div style="width:80px;height:80px;border-radius:12px;background:#1B365D;display:flex;align-items:center;justify-content:center;">
+            <svg width="52" height="34" viewBox="8 32 168 84">
+              <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+            </svg>
+          </div>
+        </div>
+        <div class="lb">微信头像 · APP图标</div>
+      </div>
+    </div>
+
+    <!-- 单色版 -->
+    <div class="spacer-m"></div>
+    <div class="grid g3">
+      <div class="card" style="padding:40px 18px 20px;">
+        <svg width="140" height="120" viewBox="0 0 180 145">
+          <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+          <text x="92" y="138" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="20" font-weight="600" fill="#1A1A1A" letter-spacing="6">乾行</text>
+        </svg>
+        <div class="lb">单色 · 黑白印刷</div>
+      </div>
+      <div class="card card-ink" style="padding:40px 18px 20px;">
+        <svg width="140" height="120" viewBox="0 0 180 145">
+          <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="92" y="138" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="20" font-weight="400" fill="#fff" letter-spacing="6">乾行</text>
+        </svg>
+        <div class="lb">单色 · 反白</div>
+      </div>
+      <div class="card card-navy" style="padding:40px 18px 20px;">
+        <svg width="140" height="120" viewBox="0 0 180 145">
+          <path d="M 12 108 C 30 100, 60 42, 95 38 C 115 36, 145 65, 170 95" fill="none" stroke="#C9A96E" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 28 115 C 48 108, 66 68, 95 63 C 118 59, 142 84, 162 110" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+          <text x="92" y="138" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="20" font-weight="400" fill="#C9A96E" letter-spacing="6">乾行</text>
+        </svg>
+        <div class="lb">全金 · 烫金工艺</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 07: 备选方案 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-cream" style="min-height:auto;padding:80px 60px 50px;">
+  <div class="page-num">07</div>
+  <div class="wide-block">
+    <div class="t-label t-gold t-center">ALTERNATIVE DIRECTION</div>
+    <div class="spacer-s"></div>
+    <div class="t-big t-center">备 选 ·「山 路」</div>
+    <div class="gold-line"></div>
+    <div class="t-body t-center" style="margin:0 auto;">
+      一座山，一条路，一束天光。<br>
+      山是靠山，路是前行，光是乾（天）。
+    </div>
+    <div class="spacer-l"></div>
+    <div class="grid g4">
+      <div class="card" style="padding:38px 16px 20px;">
+        <svg width="110" height="155" viewBox="0 0 140 195">
+          <path d="M 5,108 C 5,108 25,68 62,20 L 62,108 Z" fill="#1B365D"/>
+          <path d="M 78,20 C 115,68 135,108 135,108 L 78,108 Z" fill="#1B365D"/>
+          <path d="M 62,20 L 70,8 L 78,20" fill="#C9A96E"/>
+          <text x="70" y="138" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="22" font-weight="600" fill="#1B365D" letter-spacing="6">乾行</text>
+          <text x="70" y="160" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="9" letter-spacing="4" fill="#8B7355">QIANXING</text>
+        </svg>
+        <div class="lb">白底</div>
+      </div>
+      <div class="card card-navy" style="padding:38px 16px 20px;">
+        <svg width="110" height="155" viewBox="0 0 140 195">
+          <path d="M 5,108 C 5,108 25,68 62,20 L 62,108 Z" fill="#fff"/>
+          <path d="M 78,20 C 115,68 135,108 135,108 L 78,108 Z" fill="#fff"/>
+          <path d="M 62,20 L 70,8 L 78,20" fill="#C9A96E"/>
+          <text x="70" y="138" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="22" font-weight="400" fill="#fff" letter-spacing="6">乾行</text>
+          <text x="70" y="160" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="9" letter-spacing="4" fill="rgba(255,255,255,0.4)">QIANXING</text>
+        </svg>
+        <div class="lb">藏蓝底</div>
+      </div>
+      <div class="card" style="padding:48px 12px 20px;">
+        <svg width="190" height="55" viewBox="0 0 240 65">
+          <path d="M 2,55 C 2,55 12,30 28,6 L 28,55 Z" fill="#1B365D"/>
+          <path d="M 40,6 C 56,30 66,55 66,55 L 40,55 Z" fill="#1B365D"/>
+          <path d="M 28,6 L 34,0 L 40,6" fill="#C9A96E"/>
+          <line x1="80" y1="8" x2="80" y2="52" stroke="#C9A96E" stroke-width="0.6" opacity="0.4"/>
+          <text x="96" y="32" font-family="'Noto Serif SC',serif" font-size="20" font-weight="600" fill="#1B365D" letter-spacing="5">乾行</text>
+          <text x="96" y="50" font-family="'Cormorant Garamond',serif" font-size="8" letter-spacing="4" fill="#8B7355">QIANXING</text>
+        </svg>
+        <div class="lb">横排</div>
+      </div>
+      <div class="card" style="padding:28px 16px 20px;">
+        <div style="width:85px;height:85px;border-radius:50%;background:#1B365D;display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="2 5 136 106">
+            <path d="M 5,108 C 5,108 25,68 62,20 L 62,108 Z" fill="#fff"/>
+            <path d="M 78,20 C 115,68 135,108 135,108 L 78,108 Z" fill="#fff"/>
+            <path d="M 62,20 L 70,8 L 78,20" fill="#C9A96E"/>
+          </svg>
+        </div>
+        <div class="lb">头像</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 08: 色彩系统 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-white">
+  <div class="page-num">08</div>
+  <div class="wide-block">
+    <div class="t-label t-gold t-center">COLOR SYSTEM</div>
+    <div class="spacer-s"></div>
+    <div class="t-big t-center">色 彩 系 统</div>
+    <div class="gold-line"></div>
+    <div class="spacer-l"></div>
+    <div class="flex" style="gap:40px;">
+      <div class="spec-item">
+        <div class="swatch" style="background:#1B365D;width:100px;height:100px;"></div>
+        <div class="swatch-info"><strong>藏蓝</strong><br>#1B365D<br>Pantone 289C<br>主色 · 靠山</div>
+      </div>
+      <div class="spec-item">
+        <div class="swatch" style="background:#C9A96E;width:100px;height:100px;"></div>
+        <div class="swatch-info"><strong>深金</strong><br>#C9A96E<br>Pantone 4515C<br>辅色 · 温暖</div>
+      </div>
+      <div class="spec-item">
+        <div class="swatch" style="background:#F0ECE4;width:100px;height:100px;border:1px solid #ddd;"></div>
+        <div class="swatch-info"><strong>暖白</strong><br>#F0ECE4<br>背景色</div>
+      </div>
+      <div class="spec-item">
+        <div class="swatch" style="background:#1A1A1A;width:100px;height:100px;"></div>
+        <div class="swatch-info"><strong>水墨黑</strong><br>#1A1A1A<br>备用深色</div>
+      </div>
+      <div class="spec-item">
+        <div class="swatch" style="background:#2A4A3A;width:100px;height:100px;"></div>
+        <div class="swatch-info"><strong>墨绿</strong><br>#2A4A3A<br>备用深色</div>
+      </div>
+      <div class="spec-item">
+        <div class="swatch" style="background:#8B7355;width:100px;height:100px;"></div>
+        <div class="swatch-info"><strong>文字金</strong><br>#8B7355<br>英文文字用</div>
+      </div>
+    </div>
+    <div class="spacer-l"></div>
+    <div class="t-body t-center" style="margin:0 auto;">
+      <strong>藏蓝占 80%，金色占 15%，暖白/其他占 5%。</strong><br>
+      藏蓝永远是底色和主调，金色只做点缀和呼吸。
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 09: 字体方向 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-navy">
+  <div class="page-num">09</div>
+  <div class="content-block">
+    <div class="t-label" style="color:#C9A96E;">TYPOGRAPHY</div>
+    <div class="spacer-s"></div>
+    <div class="t-big" style="color:#fff;">字 体 方 向</div>
+    <div class="gold-line"></div>
+    <div class="spacer-l"></div>
+
+    <div class="t-small" style="color:rgba(255,255,255,0.4);margin-bottom:15px;">中文 · 品牌字</div>
+    <div style="font-size:42px;font-weight:600;letter-spacing:14px;color:#fff;margin-bottom:8px;">乾行</div>
+    <div class="t-body" style="color:rgba(255,255,255,0.4);">
+      建议定制字体或选用高品质宋体。<br>
+      笔画要有骨骼感，衬线要有力度。避免圆体、黑体、手写体。
+    </div>
+
+    <div class="spacer-l"></div>
+    <div class="t-small" style="color:rgba(255,255,255,0.4);margin-bottom:15px;">英文 · 品牌字</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;letter-spacing:10px;color:#fff;margin-bottom:8px;">QIANXING</div>
+    <div class="t-body" style="color:rgba(255,255,255,0.4);">
+      Cormorant Garamond / Jost / 同级别的高端衬线体。<br>
+      字间距拉开（letter-spacing 4-8px），显得从容、不急。
+    </div>
+
+    <div class="spacer-l"></div>
+    <div class="t-small" style="color:rgba(255,255,255,0.4);margin-bottom:15px;">英文名推荐</div>
+    <div class="t-body" style="color:rgba(255,255,255,0.6);">
+      <strong style="color:#fff;">QIANXING</strong> — 直接拼音，保留中文发音的完整性。<br>
+      在国际化不是第一优先级的情况下，拼音最诚实。<br>
+      如果需要更短的版本，<strong style="color:#C9A96E;">QIAN</strong> 单字也可以考虑。
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 10: 应用场景 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-cream">
+  <div class="page-num">10</div>
+  <div class="content-block">
+    <div class="t-label t-gold t-center">APPLICATION</div>
+    <div class="spacer-s"></div>
+    <div class="t-big t-center">应 用 想 象</div>
+    <div class="gold-line"></div>
+    <div class="spacer-l"></div>
+    <div class="t-body t-left">
+      <strong>名片</strong> — 藏蓝底 + 白色主脊 + 金色副脊，烫金工艺。<br>
+      纸张选用 350g 棉纸或触感纸，不覆膜。<br><br>
+      <strong>信纸 / 信封</strong> — 白底，logo 小而精致地放在左上角或底部居中。<br>
+      信封翻盖内侧用藏蓝满版。<br><br>
+      <strong>门牌</strong> — 拉丝不锈钢底板 + 蚀刻 logo，金色部分填漆。<br>
+      安装在木纹墙面上，射灯微微打亮。<br><br>
+      <strong>微信头像</strong> — 藏蓝底圆形，纯图标。60px 仍可识别。<br><br>
+      <strong>礼品</strong> — 藏蓝布面精装盒，盒面烫金 logo。<br>
+      内附暖白色内衬，开箱即高级感。<br><br>
+      <strong>活动背景板</strong> — 大面积藏蓝，logo 居中放大，金色副脊在灯光下微微发光。
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE 11: 最终总结 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page page-navy" style="min-height:100vh;">
+  <div class="page-num">11</div>
+  <div class="content-block t-center">
+    <div class="t-label" style="color:#C9A96E;">FINAL WORDS</div>
+    <div class="spacer-m"></div>
+    <div class="quote" style="margin:0 auto;border-left:none;text-align:center;font-style:normal;">
+      <span style="color:rgba(255,255,255,0.8);font-size:18px;line-height:2.4;letter-spacing:3px;">
+        远处一座藏蓝色的山，<br>
+        那是你的靠山。<br><br>
+        近处一道金色的山脊，<br>
+        那是陪伴你的温暖。<br><br>
+      </span>
+      <span style="color:#C9A96E;font-size:15px;letter-spacing:4px;">
+        藏蓝是实力，金色是温度。<br>
+        远山是信任，近山是守护。
+      </span>
+    </div>
+    <div class="spacer-xl"></div>
+
+    <!-- 最终 Logo -->
+    <svg width="200" height="160" viewBox="0 0 240 180">
+      <path d="M 18 118 C 40 108, 80 42, 120 36 C 148 32, 185 72, 222 108" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 38 126 C 62 118, 88 72, 120 66 C 152 60, 185 94, 212 120" fill="none" stroke="#C9A96E" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      <text x="120" y="155" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="28" font-weight="400" fill="#fff" letter-spacing="10">乾行</text>
+      <text x="120" y="176" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="10" letter-spacing="6" fill="#C9A96E" opacity="0.6">QIANXING</text>
+    </svg>
+
+    <div class="spacer-l"></div>
+    <div class="t-small" style="color:rgba(255,255,255,0.15);letter-spacing:6px;">
+      天行健，君子以自强不息。<br>
+      ——《易经 · 乾卦》
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
